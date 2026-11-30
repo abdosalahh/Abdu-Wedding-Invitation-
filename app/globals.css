@@ -118,3 +118,16 @@ html{scroll-padding-top:35px}body{background:var(--paper);color:var(--ink)}butto
 @media(max-width:760px){.cover-content .gold-button{min-width:210px;min-height:52px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.cover-content .gold-button{animation:none}}
 
+
+/* Responsive guest messages with readable type and compact cards. */
+.wish-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin-top:24px}
+.wish-list article{min-width:0;padding:16px 18px;border-radius:12px;background:#fcfcf8;overflow-wrap:anywhere}
+.wish-list article>span{display:block;font:28px/1 Georgia,serif;color:var(--gold);height:22px}
+.wish-list p{font-size:16px;line-height:1.75;margin:6px 0 0;white-space:pre-wrap}
+.wish-list strong{font-size:14px;line-height:1.6;font-weight:600;margin-top:10px}
+@media(min-width:761px) and (max-width:1024px){.wish-list{gap:12px}.wish-list article{padding:14px 16px}}
+@media(max-width:760px){.wish-list{grid-template-columns:minmax(0,1fr);gap:12px}.wish-list article{padding:14px 16px}.wish-list p{font-size:16px}.wish-list strong{font-size:14px}}
+
+/* Each message aligns with the full width of the guestbook form. */
+.wish-list{grid-template-columns:minmax(0,1fr);width:100%}
+.wish-list article{width:100%;box-sizing:border-box}
