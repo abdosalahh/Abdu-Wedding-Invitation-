@@ -131,3 +131,7 @@ html{scroll-padding-top:35px}body{background:var(--paper);color:var(--ink)}butto
 /* Each message aligns with the full width of the guestbook form. */
 .wish-list{grid-template-columns:minmax(0,1fr);width:100%}
 .wish-list article{width:100%;box-sizing:border-box}
+
+/* Slightly smaller message and author text on all screens. */
+.wish-list p{font-size:14px}
+.wish-list strong{font-size:12px}
