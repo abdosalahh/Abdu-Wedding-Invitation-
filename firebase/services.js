@@ -4,7 +4,6 @@ import {
   doc,
   getDoc,
   getDocs,
-  orderBy,
   query,
   serverTimestamp,
   where,
@@ -56,29 +55,18 @@ export async function addWish({
 
 export async function getWishes(weddingId) {
 
+  // Filter only (no orderBy) so no composite index is needed; sort below.
   const q = query(
     collection(db, "wishes"),
-    where(
-      "weddingId",
-      "==",
-      weddingId
-    ),
-    orderBy(
-      "createdAt",
-      "desc"
-    )
+    where("weddingId", "==", weddingId)
   );
 
 
   const snapshot = await getDocs(q);
 
 
-  return snapshot.docs.map((item)=>({
-
-    id:item.id,
-
-    ...item.data()
-
-  }));
+  return snapshot.docs
+    .map((item) => ({ id: item.id, ...item.data() }))
+    .sort((a, b) => (b.createdAt?.toMillis?.() ?? Date.now()) - (a.createdAt?.toMillis?.() ?? Date.now()));
 
 }
