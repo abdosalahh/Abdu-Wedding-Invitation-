@@ -27,7 +27,6 @@ const arefRuqaa = Aref_Ruqaa({
 
 export const metadata = {
   title: "دعوة زفاف عبدالرحمن وآية",
-  description: "دعوة زفاف رقمية",
 };
 
 export default function RootLayout({ children }) {
