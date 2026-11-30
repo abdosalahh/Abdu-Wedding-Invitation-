@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { initializeFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAzvky-iIfsH4cuoQCkGHHQYf-X5v_8xEs",
@@ -12,4 +12,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-export const db = getFirestore(app);
+// Long polling avoids slow streaming connections (antivirus, proxies, mobile networks).
+export const db = initializeFirestore(app, {
+  experimentalForceLongPolling: true,
+});
